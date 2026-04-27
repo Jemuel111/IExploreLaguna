@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>IExplore Laguna</title>
+  <link rel="stylesheet" href="css/style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Outfit:wght@300;400;500&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="logo">I<span>Explore</span> Laguna</div>
+  <div class="nav-links">
+    <a class="active" onclick="showPage('home',this)">Home</a>
+    <a onclick="showPage('planner',this)">Plan a Trip</a>
+    <a onclick="showPage('spots',this);loadSpots()">Spots</a>
+    <a onclick="showPage('hotels',this);loadHotels()">Hotels</a>
+    <a onclick="showPage('bookings',this);loadBookings()">My Bookings</a>
+  </div>
+  <div class="nav-right">
+    <span id="nav-user" class="nav-user hidden"></span>
+    <button class="nav-btn" id="nav-auth-btn" onclick="showModal('auth-modal')">Sign in</button>
+  </div>
+</nav>
+
+<main class="app">
+
+  <!-- HOME -->
+  <div id="page-home" class="page active">
+    <div class="hero">
+      <div class="hero-pattern"></div>
+      <div class="hero-grid"></div>
+      <div class="hero-content">
+        <div class="hero-eyebrow">Laguna Province, Philippines</div>
+        <h1>Explore Laguna,<br><em>fully planned.</em></h1>
+        <p class="hero-sub">Tell us where you're starting from and where you want to end. We'll build your complete trip — every spot, every cost, every hotel along the way.</p>
+        <button class="hero-cta" onclick="showPage('planner',document.querySelector('[onclick*=planner]'))">
+          Plan my trip
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+        </button>
+        <div class="hero-stats">
+          <div class="hero-stat"><strong>16</strong><span>Municipalities</span></div>
+          <div class="hero-stat"><strong>120+</strong><span>Tourist Spots</span></div>
+          <div class="hero-stat"><strong>80+</strong><span>Hotels & Resorts</span></div>
+          <div class="hero-stat"><strong>Free</strong><span>Trip Planning</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="how-section">
+      <div class="section-eyebrow">How it works</div>
+      <div class="section-title">Four steps to your perfect Laguna trip</div>
+      <div class="how-grid">
+        <div class="how-card"><div class="how-num">01</div><div class="how-title">Choose your route</div><p>Pick a starting municipality and your destination — like San Pablo City to Calamba.</p></div>
+        <div class="how-card"><div class="how-num">02</div><div class="how-title">Get your itinerary</div><p>Every spot along your route, in order — so you never miss a hidden gem.</p></div>
+        <div class="how-card"><div class="how-num">03</div><div class="how-title">See the total cost</div><p>Entrance fees, transport, food, and hotel — broken down per stop and totaled.</p></div>
+        <div class="how-card"><div class="how-num">04</div><div class="how-title">Book your stay</div><p>Reserve a hotel along the route directly — pay with GCash or card.</p></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PLANNER -->
+  <div id="page-planner" class="page">
+    <div class="planner-hero">
+      <div class="section-eyebrow" style="color:var(--amber-mid)">Trip planner</div>
+      <div class="section-title" style="color:var(--white);font-family:'Cormorant Garamond',serif;font-size:36px;margin-bottom:8px">Build your complete trip package</div>
+      <p style="font-size:13px;color:rgba(255,255,255,.5);margin-bottom:28px;font-weight:300">Select your route and we'll generate every spot, cost, and hotel recommendation automatically.</p>
+      <div class="planner-form">
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Starting point</label>
+            <select class="form-input" id="plan-from"></select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Destination</label>
+            <select class="form-input" id="plan-to"></select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Persons</label>
+            <input type="number" class="form-input" id="plan-persons" min="1" max="20" value="2"/>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Days</label>
+            <input type="number" class="form-input" id="plan-days" min="1" max="7" value="2"/>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Transport</label>
+            <select class="form-input" id="plan-transport">
+              <option value="jeepney">Jeepney</option>
+              <option value="bus">Bus</option>
+              <option value="tricycle">Tricycle</option>
+              <option value="private_car">Private Car</option>
+            </select>
+          </div>
+        </div>
+        <button class="plan-btn" onclick="buildTrip()">Build my trip package →</button>
+      </div>
+    </div>
+    <div id="plan-loading" class="loading hidden"><div class="spinner"></div><p>Building your trip...</p></div>
+    <div id="plan-results"></div>
+  </div>
+
+  <!-- SPOTS -->
+  <div id="page-spots" class="page">
+    <div class="section">
+      <div class="section-eyebrow">Discover</div>
+      <div class="section-header">
+        <div class="section-h">Tourist spots</div>
+      </div>
+      <div class="filter-bar">
+        <button class="filter-btn active" onclick="loadSpots(null,this)">All</button>
+        <button class="filter-btn" onclick="loadSpots('nature',this)">Nature</button>
+        <button class="filter-btn" onclick="loadSpots('adventure',this)">Adventure</button>
+        <button class="filter-btn" onclick="loadSpots('heritage',this)">Heritage</button>
+        <button class="filter-btn" onclick="loadSpots('food',this)">Food</button>
+        <button class="filter-btn" onclick="loadSpots('scenic',this)">Scenic</button>
+      </div>
+      <div id="spots-container" class="spots-grid"><p class="muted-text" style="padding:20px">Loading spots...</p></div>
+    </div>
+  </div>
+
+  <!-- HOTELS -->
+  <div id="page-hotels" class="page">
+    <div class="section">
+      <div class="section-eyebrow">Stay</div>
+      <div class="section-h" style="margin-bottom:24px">Hotels & Resorts</div>
+      <div id="hotels-container" class="hotel-list"><p class="muted-text">Loading...</p></div>
+    </div>
+  </div>
+
+  <!-- BOOKINGS -->
+  <div id="page-bookings" class="page">
+    <div class="section">
+      <div class="section-eyebrow">My account</div>
+      <div class="section-h" style="margin-bottom:24px">My bookings</div>
+      <div id="bookings-container"><p class="muted-text">Sign in to view your bookings.</p></div>
+    </div>
+  </div>
+
+</main>
+
+<div class="bottom-nav">
+  <button class="bnav-item active" onclick="showPage('home',null,this)"><div class="bnav-icon">⌂</div>Home</button>
+  <button class="bnav-item" onclick="showPage('planner',null,this)"><div class="bnav-icon">◎</div>Planner</button>
+  <button class="bnav-item" onclick="showPage('spots',null,this);loadSpots()"><div class="bnav-icon">✦</div>Spots</button>
+  <button class="bnav-item" onclick="showPage('hotels',null,this);loadHotels()"><div class="bnav-icon">⌂</div>Hotels</button>
+  <button class="bnav-item" onclick="showPage('bookings',null,this);loadBookings()"><div class="bnav-icon">☰</div>Bookings</button>
+</div>
+
+<!-- AUTH MODAL -->
+<div class="modal-overlay hidden" id="auth-modal">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-tabs">
+        <button class="modal-tab active" onclick="switchAuthTab('login',this)">Sign in</button>
+        <button class="modal-tab" onclick="switchAuthTab('register',this)">Register</button>
+      </div>
+      <button class="modal-close" onclick="closeModal('auth-modal')">✕</button>
+    </div>
+    <div id="auth-login">
+      <div class="form-group" style="margin-bottom:12px"><label class="form-label-dark">Email</label><input class="form-input-dark" type="email" id="login-email" placeholder="your@email.com"/></div>
+      <div class="form-group" style="margin-bottom:12px"><label class="form-label-dark">Password</label><input class="form-input-dark" type="password" id="login-password" placeholder="••••••••"/></div>
+      <div id="login-error" class="form-error hidden"></div>
+      <button class="btn-confirm full-width" onclick="doLogin()">Sign in</button>
+    </div>
+    <div id="auth-register" class="hidden">
+      <div class="form-group" style="margin-bottom:12px"><label class="form-label-dark">Full name</label><input class="form-input-dark" id="reg-name" placeholder="Juan dela Cruz"/></div>
+      <div class="form-group" style="margin-bottom:12px"><label class="form-label-dark">Email</label><input class="form-input-dark" type="email" id="reg-email" placeholder="your@email.com"/></div>
+      <div class="form-group" style="margin-bottom:12px"><label class="form-label-dark">Password</label><input class="form-input-dark" type="password" id="reg-password" placeholder="••••••••"/></div>
+      <div class="form-group" style="margin-bottom:12px">
+        <label class="form-label-dark">I am a...</label>
+        <select class="form-input-dark" id="reg-role"><option value="tourist">Tourist</option><option value="vendor">Hotel / Business Owner</option></select>
+      </div>
+      <div id="reg-error" class="form-error hidden"></div>
+      <button class="btn-confirm full-width" onclick="doRegister()">Create account</button>
+    </div>
+  </div>
+</div>
+
+<!-- BOOKING MODAL -->
+<div class="modal-overlay hidden" id="booking-modal">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title" id="booking-modal-title">Book accommodation</div>
+      <button class="modal-close" onclick="closeModal('booking-modal')">✕</button>
+    </div>
+    <input type="hidden" id="booking-amenity-id"/>
+    <div id="booking-form-body">
+      <div class="form-group" style="margin-bottom:12px"><label class="form-label-dark">Check-in</label><input class="form-input-dark" type="date" id="book-checkin"/></div>
+      <div class="form-group" style="margin-bottom:12px"><label class="form-label-dark">Check-out</label><input class="form-input-dark" type="date" id="book-checkout"/></div>
+      <div class="form-group" style="margin-bottom:12px"><label class="form-label-dark">Guests</label><input class="form-input-dark" type="number" id="book-guests" min="1" value="2"/></div>
+      <div class="form-group" style="margin-bottom:12px">
+        <label class="form-label-dark">Payment method</label>
+        <select class="form-input-dark" id="book-payment"><option value="gcash">GCash</option><option value="credit_card">Credit / Debit Card</option><option value="bank_transfer">Bank Transfer</option></select>
+      </div>
+      <div class="form-group" style="margin-bottom:12px"><label class="form-label-dark">Special requests</label><textarea class="form-input-dark" id="book-requests" rows="2" placeholder="e.g. early check-in, extra bed" style="resize:none"></textarea></div>
+      <div id="booking-error" class="form-error hidden"></div>
+      <div class="modal-actions">
+        <button class="btn-cancel" onclick="closeModal('booking-modal')">Cancel</button>
+        <button class="btn-confirm" onclick="submitBooking()">Confirm & Pay</button>
+      </div>
+    </div>
+    <div id="booking-success" class="success-msg hidden">
+      <div class="success-icon">✓</div>
+      <div class="success-title">Booking confirmed!</div>
+      <div class="success-text">The hotel has been notified. Check your email for payment instructions.</div>
+      <button class="btn-done" onclick="closeModal('booking-modal')">Done</button>
+    </div>
+  </div>
+</div>
+
+<script src="js/api.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

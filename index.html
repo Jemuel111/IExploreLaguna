@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IExplore Laguna – Web-Based Tourism Information & Booking System</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- NAVIGATION -->
+  <nav class="nav">
+    <div class="logo">I<span>Explore</span> Laguna</div>
+    <div class="nav-links">
+      <a class="active" onclick="showPage('home', this)">Home</a>
+      <a onclick="showPage('spots', this)">Spots</a>
+      <a onclick="showPage('budget', this)">Budget</a>
+      <a onclick="showPage('hotels', this)">Hotels</a>
+      <a onclick="showPage('route', this)">Route</a>
+    </div>
+    <button class="nav-btn">Sign in</button>
+  </nav>
+
+  <div class="app">
+
+    <!-- HOME PAGE -->
+    <div id="page-home" class="page active">
+      <div class="hero">
+        <div class="hero-bg"></div>
+        <div class="hero-badge">🌿 Discover Laguna Province</div>
+        <h1>Your trip to<br><em>Laguna</em>, planned.</h1>
+        <p>Tourist spots, budget estimator, hotel bookings, and travel routes — all in one place.</p>
+        <div class="hero-search">
+          <input placeholder="Search destinations, hotels..." />
+          <button onclick="showPage('spots', document.querySelector('[onclick*=spots]'))">Explore</button>
+        </div>
+        <div class="hero-stats">
+          <div class="hero-stat"><strong>30+</strong><span>Municipalities</span></div>
+          <div class="hero-stat"><strong>120+</strong><span>Tourist Spots</span></div>
+          <div class="hero-stat"><strong>80+</strong><span>Hotels & Resorts</span></div>
+        </div>
+      </div>
+      <div class="section">
+        <div class="section-header">
+          <div class="section-title">Featured destinations</div>
+          <div class="section-link" onclick="showPage('spots', document.querySelector('[onclick*=spots]'))">See all</div>
+        </div>
+        <div class="spots-grid">
+          <div class="spot-card">
+            <div class="spot-thumb falls">💧</div>
+            <div class="spot-info">
+              <div class="spot-name">Pagsanjan Falls</div>
+              <div class="spot-loc">Pagsanjan</div>
+              <div class="spot-fee">₱700 / person</div>
+              <div class="spot-tag">Adventure</div>
+            </div>
+          </div>
+          <div class="spot-card">
+            <div class="spot-thumb hot">♨️</div>
+            <div class="spot-info">
+              <div class="spot-name">Hidden Valley Springs</div>
+              <div class="spot-loc">Calauan</div>
+              <div class="spot-fee">₱900 / person</div>
+              <div class="spot-tag">Nature</div>
+            </div>
+          </div>
+          <div class="spot-card">
+            <div class="spot-thumb lake">🏞️</div>
+            <div class="spot-info">
+              <div class="spot-name">Laguna de Bay</div>
+              <div class="spot-loc">Multiple cities</div>
+              <div class="spot-fee">Free</div>
+              <div class="spot-tag">Scenic</div>
+            </div>
+          </div>
+          <div class="spot-card">
+            <div class="spot-thumb church">⛪</div>
+            <div class="spot-info">
+              <div class="spot-name">San Pablo Cathedral</div>
+              <div class="spot-loc">San Pablo City</div>
+              <div class="spot-fee">Free</div>
+              <div class="spot-tag">Heritage</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SPOTS PAGE -->
+    <div id="page-spots" class="page">
+      <div class="section">
+        <div class="section-title" style="margin-bottom:14px">All tourist spots</div>
+        <div class="filter-bar">
+          <button class="filter-btn active" onclick="filterSpots('all', this)">All</button>
+          <button class="filter-btn" onclick="filterSpots('adventure', this)">Adventure</button>
+          <button class="filter-btn" onclick="filterSpots('nature', this)">Nature</button>
+          <button class="filter-btn" onclick="filterSpots('heritage', this)">Heritage</button>
+        </div>
+        <div class="spots-grid" id="spots-grid">
+          <div class="spot-card" data-cat="adventure">
+            <div class="spot-thumb falls">💧</div>
+            <div class="spot-info"><div class="spot-name">Pagsanjan Falls</div><div class="spot-loc">Pagsanjan</div><div class="spot-fee">₱700</div><div class="spot-tag">Adventure</div></div>
+          </div>
+          <div class="spot-card" data-cat="nature">
+            <div class="spot-thumb hot">♨️</div>
+            <div class="spot-info"><div class="spot-name">Hidden Valley Springs</div><div class="spot-loc">Calauan</div><div class="spot-fee">₱900</div><div class="spot-tag">Nature</div></div>
+          </div>
+          <div class="spot-card" data-cat="nature">
+            <div class="spot-thumb lake">🏞️</div>
+            <div class="spot-info"><div class="spot-name">Laguna de Bay</div><div class="spot-loc">Multiple cities</div><div class="spot-fee">Free</div><div class="spot-tag">Nature</div></div>
+          </div>
+          <div class="spot-card" data-cat="heritage">
+            <div class="spot-thumb church">⛪</div>
+            <div class="spot-info"><div class="spot-name">San Pablo Cathedral</div><div class="spot-loc">San Pablo City</div><div class="spot-fee">Free</div><div class="spot-tag">Heritage</div></div>
+          </div>
+          <div class="spot-card" data-cat="adventure">
+            <div class="spot-thumb mountain">🌋</div>
+            <div class="spot-info"><div class="spot-name">Mt. Banahaw</div><div class="spot-loc">Dolores</div><div class="spot-fee">₱300</div><div class="spot-tag">Adventure</div></div>
+          </div>
+          <div class="spot-card" data-cat="heritage">
+            <div class="spot-thumb shrine">🌸</div>
+            <div class="spot-info"><div class="spot-name">Rizal Shrine</div><div class="spot-loc">Calamba City</div><div class="spot-fee">₱50</div><div class="spot-tag">Heritage</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- BUDGET PAGE -->
+    <div id="page-budget" class="page">
+      <div class="section">
+        <div class="section-title" style="margin-bottom:4px">Trip budget estimator</div>
+        <p class="section-sub">Adjust sliders to estimate your total trip cost</p>
+        <div class="estimator">
+          <div class="est-row">
+            <span class="est-label">Persons</span>
+            <div class="est-controls">
+              <input type="range" min="1" max="10" value="2" step="1" oninput="calcBudget()" id="sl-persons" />
+              <span class="est-val" id="v-persons">2 pax</span>
+            </div>
+          </div>
+          <div class="est-row">
+            <span class="est-label">Days</span>
+            <div class="est-controls">
+              <input type="range" min="1" max="7" value="2" step="1" oninput="calcBudget()" id="sl-days" />
+              <span class="est-val" id="v-days">2 days</span>
+            </div>
+          </div>
+          <div class="est-row">
+            <span class="est-label">Entrance fees</span>
+            <div class="est-controls">
+              <input type="range" min="0" max="3000" value="1400" step="100" oninput="calcBudget()" id="sl-fees" />
+              <span class="est-val" id="v-fees">₱1,400</span>
+            </div>
+          </div>
+          <div class="est-row">
+            <span class="est-label">Transport</span>
+            <div class="est-controls">
+              <input type="range" min="0" max="3000" value="800" step="100" oninput="calcBudget()" id="sl-trans" />
+              <span class="est-val" id="v-trans">₱800</span>
+            </div>
+          </div>
+          <div class="est-row">
+            <span class="est-label">Food & meals</span>
+            <div class="est-controls">
+              <input type="range" min="0" max="5000" value="1200" step="100" oninput="calcBudget()" id="sl-food" />
+              <span class="est-val" id="v-food">₱1,200</span>
+            </div>
+          </div>
+          <div class="est-row">
+            <span class="est-label">Accommodation/night</span>
+            <div class="est-controls">
+              <input type="range" min="0" max="5000" value="1500" step="100" oninput="calcBudget()" id="sl-hotel" />
+              <span class="est-val" id="v-hotel">₱1,500</span>
+            </div>
+          </div>
+          <div class="est-total">
+            <span>Estimated total</span>
+            <strong id="total">₱10,300</strong>
+          </div>
+        </div>
+        <div class="tip-box">
+          💡 Tip: Pagsanjan Falls + Hidden Valley Springs can be done in 2 days. Consider staying in San Pablo City for central access.
+        </div>
+      </div>
+    </div>
+
+    <!-- HOTELS PAGE -->
+    <div id="page-hotels" class="page">
+      <div class="section">
+        <div class="section-title" style="margin-bottom:14px">Accommodations</div>
+        <div class="hotel-list">
+          <div class="hotel-card">
+            <div class="hotel-icon a">🏨</div>
+            <div class="hotel-info">
+              <div class="hotel-name">Villa Escudero Resort</div>
+              <div class="hotel-loc">San Pablo City</div>
+              <div class="hotel-stars">★★★★★</div>
+            </div>
+            <div class="hotel-price">
+              <div class="hotel-rate">₱4,500</div>
+              <div class="hotel-night">per night</div>
+              <button class="book-btn" onclick="openBooking('Villa Escudero Resort')">Book now</button>
+            </div>
+          </div>
+          <div class="hotel-card">
+            <div class="hotel-icon b">🏩</div>
+            <div class="hotel-info">
+              <div class="hotel-name">Hidden Valley Springs Hotel</div>
+              <div class="hotel-loc">Calauan, Laguna</div>
+              <div class="hotel-stars">★★★★☆</div>
+            </div>
+            <div class="hotel-price">
+              <div class="hotel-rate">₱3,200</div>
+              <div class="hotel-night">per night</div>
+              <button class="book-btn" onclick="openBooking('Hidden Valley Springs Hotel')">Book now</button>
+            </div>
+          </div>
+          <div class="hotel-card">
+            <div class="hotel-icon c">🏡</div>
+            <div class="hotel-info">
+              <div class="hotel-name">Caliraya Spring Resort</div>
+              <div class="hotel-loc">Lumban, Laguna</div>
+              <div class="hotel-stars">★★★☆☆</div>
+            </div>
+            <div class="hotel-price">
+              <div class="hotel-rate">₱1,800</div>
+              <div class="hotel-night">per night</div>
+              <button class="book-btn" onclick="openBooking('Caliraya Spring Resort')">Book now</button>
+            </div>
+          </div>
+          <div class="hotel-card">
+            <div class="hotel-icon a">🌿</div>
+            <div class="hotel-info">
+              <div class="hotel-name">Sulo sa Nayon Inn</div>
+              <div class="hotel-loc">Pagsanjan, Laguna</div>
+              <div class="hotel-stars">★★★★☆</div>
+            </div>
+            <div class="hotel-price">
+              <div class="hotel-rate">₱2,500</div>
+              <div class="hotel-night">per night</div>
+              <button class="book-btn" onclick="openBooking('Sulo sa Nayon Inn')">Book now</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ROUTE PAGE -->
+    <div id="page-route" class="page">
+      <div class="section">
+        <div class="section-title" style="margin-bottom:14px">Travel route guide</div>
+        <div class="route-input-row">
+          <input placeholder="Starting point (e.g. Manila)" class="route-input" />
+          <button class="route-plan-btn">Plan</button>
+        </div>
+        <div class="route-box">
+          <div class="route-map">
+            <span class="route-map-label">Laguna Province Map</span>
+            <div class="route-pin a"></div>
+            <div class="route-pin b"></div>
+            <div class="route-pin c"></div>
+            <svg class="route-line" viewBox="0 0 100 100" preserveAspectRatio="none">
+              <polyline points="20,30 45,50 70,35" stroke="#1D9E75" stroke-width="0.8" fill="none" stroke-dasharray="3,2" opacity=".7"/>
+            </svg>
+          </div>
+          <div class="route-steps">
+            <div class="step"><div class="step-num">1</div><div><div class="step-text">Start: Manila → SLEX → Calamba City</div><div class="step-meta">~1h 30min by car · 60 km</div></div></div>
+            <div class="step"><div class="step-num">2</div><div><div class="step-text">Calamba City → Rizal Shrine (Heritage stop)</div><div class="step-meta">~15 min · 5 km</div></div></div>
+            <div class="step"><div class="step-num">3</div><div><div class="step-text">Calamba → San Pablo City (lunch + Pagsanjan)</div><div class="step-meta">~45 min · 35 km</div></div></div>
+            <div class="step"><div class="step-num">4</div><div><div class="step-text">San Pablo → Pagsanjan Falls (boat ride)</div><div class="step-meta">~30 min · 15 km</div></div></div>
+            <div class="step"><div class="step-num">5</div><div><div class="step-text">Return to hotel / overnight in San Pablo</div><div class="step-meta">Optional day 2: Calauan Hot Springs</div></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- end .app -->
+
+  <!-- BOTTOM NAV -->
+  <div class="bottom-nav">
+    <button class="bnav-item active" onclick="showPage('home', null, this)"><div class="bnav-icon">🏠</div>Home</button>
+    <button class="bnav-item" onclick="showPage('spots', null, this)"><div class="bnav-icon">📍</div>Spots</button>
+    <button class="bnav-item" onclick="showPage('budget', null, this)"><div class="bnav-icon">💰</div>Budget</button>
+    <button class="bnav-item" onclick="showPage('hotels', null, this)"><div class="bnav-icon">🏨</div>Hotels</button>
+    <button class="bnav-item" onclick="showPage('route', null, this)"><div class="bnav-icon">🗺️</div>Route</button>
+  </div>
+
+  <!-- BOOKING MODAL -->
+  <div class="modal-overlay" id="modal">
+    <div class="modal">
+      <div id="booking-form">
+        <div class="modal-title" id="modal-hotel-name">Book Hotel</div>
+        <div class="form-group"><label class="form-label">Full name</label><input class="form-input" placeholder="Juan dela Cruz" /></div>
+        <div class="form-group"><label class="form-label">Check-in date</label><input class="form-input" type="date" /></div>
+        <div class="form-group"><label class="form-label">Check-out date</label><input class="form-input" type="date" /></div>
+        <div class="form-group">
+          <label class="form-label">Payment method</label>
+          <select class="form-input">
+            <option>GCash</option>
+            <option>Credit/Debit Card</option>
+            <option>Bank Transfer</option>
+          </select>
+        </div>
+        <div class="modal-actions">
+          <button class="btn-cancel" onclick="closeBooking()">Cancel</button>
+          <button class="btn-confirm" onclick="confirmBooking()">Confirm & Pay</button>
+        </div>
+      </div>
+      <div class="success-msg" id="success-msg">
+        <div class="success-icon">✅</div>
+        <div class="success-title">Booking confirmed!</div>
+        <div class="success-text">A notification has been sent to the hotel. Check your email for details.</div>
+        <button class="btn-done" onclick="closeBooking()">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
